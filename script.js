@@ -1,5 +1,5 @@
 // Update with your ESP32's actual local IP address from the Serial Monitor
-const ESP32_IP = "http://172.25.44.182"; 
+const ESP32_IP = "http://172.25.45.20"; 
 
 // 1. Automatically fetch real TDS & Temperature from ESP32 every 2 seconds
 async function fetchSensorData() {
