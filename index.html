@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
+
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AQUASENSE - Water Quality Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./index_files/style.css">
 </head>
 <body>
 <div class="dashboard-layout">
@@ -13,12 +13,11 @@
     <aside class="sidebar">
         <h2>AQUASENSE</h2>
         <nav>
-            <a href="#dashboard">Dashboard</a>
-            <a href="#history">History</a>
-            <a href="#water-quality">Water Quality</a>
-            <a href="#sensors">Sensors</a>
-            <a href="#settings">Settings</a>
-            <a href="#about">About</a>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#history" class="nav-link">History</a>
+            <a href="#water-quality" class="nav-link">Water Quality</a>
+            <a href="#sensors" class="nav-link">Sensors</a>
+            <a href="#about" class="nav-link">About</a>
         </nav>
     </aside>
 
@@ -26,13 +25,14 @@
     <main class="main-content">
         <div class="container">
             <h1><b>AQUASENSE:</b>
-                <br/>
+                <br>
                <i>Smart Drinking Water Quality Monitoring</i>
             </h1>
+            <section id="dashboard" class="tab-section" style="display: block;">
             <div>
-              <h2 id="water-status" class="status">WATER STATUS: waiting for data...</h2>  
+              <h2 id="water-status" class="status">WATER STATUS: Waiting for ESP32 connection...</h2>  
             </div>      
-        </div>                  
+        </section></div>                  
 
         <div class="parameters">
             <div class="card">
@@ -49,22 +49,219 @@
             </div>
 
             <div class="card">
-                <h3>Turbidity</h3>
-                <span id="turbidity-value">--</span>
-                <p>NTU</p>
-            </div>
-
-            <div class="card">
                 <h3>Temperature</h3>
                 <span id="temperature-value">--</span>
                 <p>°C</p>
             </div>
         </div>  
+        
+        <section id="history" class="tab-section" style="display: none;">
+            <h2>Reading History</h2>
+            <p>Past sensor readings will appear here.</p>
+        </section>
+
+        <section id="water-quality" class="tab-section" style="display: none;">
+           <div class="about-wrapper">
+            <div class="about-card">
+                <h2>DRINKING WATER QUALITY STANDARDS</h2>
+                <p>
+                    AQUASENSE evaluates water safety against standard drinking water guidelines
+                    (BIS IS 10500 / WHO).Use this reference guide to interpret on the main dashboard.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Parameter Threshold Reference</h3>
+                <div class="table-container">
+                    <table class="wq-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Safe Range</th>
+                                <th>Acceptable Limit</th>
+                                <th>Unsafe / Action needed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TDS</strong>(Total Dissolved Solids)</td>
+                                <td><span class="pill pill-safe">50 - 300</span></td>
+                                <td><span class="pill pill-warn">300 - 500</span></td>
+                                <td><span class="pill pill-danger">&gt; 500 ppm or &lt; 50 ppm</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>pH Level</strong></td>
+                                <td><span class="pill pill-safe">6.5 - 8.5</span></td>
+                                <td><span class="pill pill-warn">6.0 - 6.4 or 8.6 - 9.0</span></td>
+                                <td><span class="pill pill-danger">&lt; 6.0 or &gt; 9.0</span></td>
+                            </tr>
+                    
+                            <tr>
+                                <td><strong>Temperature</strong></td>
+                                <td><span class="pill pill-safe">10 - 25 °C </span></td>
+                                <td><span class="pill pill-warn">25 - 35 °C </span></td>
+                                <td><span class="pill pill-danger">&gt; 35 °C </span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card wq-accent-safe">
+                    <h3>Safe to Drink</h3>
+                    <p>All four parameters fall within ideal limits.
+                        Water is clear,balance in pH and free of excess dissolved solids.
+                    </p>
+                </div>
+                
+                <div class="about-card wq-accent-warn">
+                    <h3>Moderate / Check Filter</h3>
+                    <p>One or more values are  near the upper acceptable limit.
+                        Taste or hardness may change ;consider inspecting filters.
+                    </p>
+                </div>
+
+                <div class="about-card wq-accent-danger">
+                    <h3>Unsafe for Consumption</h3>
+                    <p>Readings exceed safe drinking thresholds due to contamination,
+                        ,or extreme acidity/alkalinity.
+                    </p>
+                </div>
+            </div>
+           </div>
+        </section>
+
+<section id="sensors" class="tab-section" style="display: none;">
+    <div class="about-wrapper">
+        <div class="about-card">
+            <h2>Hardware &amp; Sensor Architecture</h2>
+            <p>
+                AQUASENSE pairs submerged water-quality probes with an ESP32 microcontroller to 
+                capture real-time conductivity and temperature data, apply automatic temperature 
+                compensation, and stream telemetry to this dashboard.
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <!-- Card 1: TDS Sensor -->
+            <div class="about-card sensor-card">
+                <div class="sensor-header">
+                    <h3>Analog TDS Meter V1.0</h3>
+                    <span class="pill pill-safe">0 – 1000 ppm</span>
+                </div>
+                <p class="sensor-desc">
+                    Measures Total Dissolved Solids via electrical conductivity using an AC 
+                    excitation signal to prevent probe polarization and corrosion.
+                </p>
+                <ul class="sensor-specs">
+                    <li><strong>Power:</strong> 3.3V – 5.5V DC (3 – 6 mA)</li>
+                    <li><strong>Output:</strong> 0V – 2.3V DC analog (ESP32 ADC safe)</li>
+                    <li><strong>Accuracy:</strong> ±10% full-scale at 25°C</li>
+                    <li><strong>Waterproof Limit:</strong> Probe only (up to 55°C; keep PCB dry)</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Temperature Sensor -->
+            <div class="about-card sensor-card">
+                <div class="sensor-header">
+                    <h3>DS18B20 Temperature Probe</h3>
+                    <span class="pill pill-safe">-55°C – +125°C</span>
+                </div>
+                <p class="sensor-desc">
+                    IP68 stainless-steel digital thermometer used for real-time temperature 
+                    compensation (conductivity shifts ~2% per °C).
+                </p>
+                <ul class="sensor-specs">
+                    <li><strong>Protocol:</strong> 1-Wire bus with 64-bit ROM (4.7kΩ pull-up)</li>
+                    <li><strong>Accuracy:</strong> ±0.5°C (-10°C to +85°C)</li>
+                    <li><strong>Resolution:</strong> 9-bit to 12-bit (0.0625°C steps)</li>
+                    <li><strong>Power:</strong> 3.0V – 5.5V DC</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: ESP32 Controller -->
+            <div class="about-card sensor-card">
+                <div class="sensor-header">
+                    <h3>ESP32 Development Board</h3>
+                    <span class="pill pill-warn">Main Controller</span>
+                </div>
+                <p class="sensor-desc">
+                    Reads both probes, executes polynomial voltage-to-ppm math, and streams 
+                    readings over integrated Wi-Fi.
+                </p>
+                <ul class="sensor-specs">
+                    <li><strong>CPU &amp; Memory:</strong> Dual-core Xtensa LX6 (240 MHz), 4 MB Flash</li>
+                    <li><strong>ADC &amp; Logic:</strong> 3.3V logic, 12-bit ADC1 pins (GPIO 32 – 39)</li>
+                    <li><strong>Wireless:</strong> 2.4 GHz Wi-Fi (802.11 b/g/n) &amp; BLE 4.2</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Workflow Card -->
+        <div class="about-card sensor-workflow">
+            <h3>How They Work Together</h3>
+            <p>
+                The <strong>ESP32</strong> powers both sensors at 3.3V, reads digital water temperature over 
+                1-Wire from the <strong>DS18B20</strong>, and samples the 0 – 2.3V analog signal from the 
+                <strong>TDS Meter V1.0</strong>. Using the live temperature reading, the firmware normalizes 
+                the TDS voltage back to a <strong>25°C baseline</strong> before calculating the final ppm value.
+            </p>
+        </div>
+    </div>
+</section>
+    
+
+        <section id="settings" class="tab-section" style="display: none;">
+            <h2>Settings</h2>
+            <p>Configure threshold alerts and refresh rates.</p>
+        </section>
+
+        <section id="about" class="tab-section" style="display: none;">
+            <div class="about-wrapper">
+                <div class="about-card">
+                    <h2>About AQUASENSE</h2>
+                    <p>
+                        AQUASENSE is a real-time IoT smart drinking water quality monitoring syatem.
+                        It continuously tracks key physical and chemical water parameters to determine
+                        whether water is safe for consumption and alerts users before contamination becomes a risk.
+                    </p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>Parameters Monitored</h3>
+                        <ul>
+                            <li><strong>TDS (ppm):</strong>Measures total dissolved solids and mineral content.</li>
+                            <li><strong>pH Level:</strong>Checks acidity or alkalinity(safe range: 6.5 - 8.5).</li>
+                            <li><strong>Temperature(in degree Celsius)</strong>Tracks water temperature affecting sensor accuracy.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="about-card">
+                            <h3>System &amp; Tech Stack</h3>
+                            <ul>
+                                <li><strong>Hardware:</strong>ESP32 microcontroller with water quality sensor probes.</li>
+                                <li><strong>Backend:</strong>Python &amp; water safety classification logic.</li>
+                                <li><strong>Frontend:</strong>HTML5,CSS3, and Vanilla JavaScript for live polling.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>Developed By : Rhoswen,Ananya,Aditi,Shobhitt</h3>
+                        <p>Built as a collaborative engineering project under the guidance of Prof Aruna</p>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
     </main>
 </div>
 
 <!-- Link to your external JavaScript file -->
-<script src="script.js"></script>
+<script src="./index_files/script.js"></script>
 
-</body>
-</html>
+
+</body></html>

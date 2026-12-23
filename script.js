@@ -80,3 +80,24 @@ if (button && display) {
 // Start background polling for ESP32 sensor
 setInterval(fetchSensorData, 2000);
 fetchSensorData();
+
+//Sidebar navigation tab switcher
+const navLinks = document.querySelectorAll('.sidebar nav .nav-link');
+const sections = document.querySelectorAll('.tab-section');
+
+navLinks.forEach(link=>{
+    link.addEventListener('click',(e) =>{
+        e.preventDefault();
+
+        //Update active highlight on the sidebar
+        navLinks.forEach(item =>item.classList.remove('active'));
+        link.classList.add('active');
+
+        //Show the matching section and hide the rest
+        const targetId = link.getAttribute('href').substring(1);
+        sections.forEach(section =>{
+            section.style.display = section.id ===targetId ? 'block' : 'none';
+        });
+
+    });
+});
