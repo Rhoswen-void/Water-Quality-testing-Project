@@ -263,3 +263,28 @@ body {
 .sensor-workflow {
     border-left: 4px solid #38bdf8;
 }
+
+/* History Section Enhancements */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.btn-clear {
+    background-color: rgba(248, 113, 113, 0.14);
+    color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-clear:hover {
+    background-color: rgba(248, 113, 113, 0.25);
+}

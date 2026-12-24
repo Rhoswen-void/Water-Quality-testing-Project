@@ -4,7 +4,7 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AQUASENSE - Water Quality Dashboard</title>
-    <link rel="stylesheet" href="./index_files/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="dashboard-layout">
@@ -32,7 +32,7 @@
             <div>
               <h2 id="water-status" class="status">WATER STATUS: Waiting for ESP32 connection...</h2>  
             </div>      
-        </section></div>                  
+        </div>                  
 
         <div class="parameters">
             <div class="card">
@@ -54,11 +54,41 @@
                 <p>°C</p>
             </div>
         </div>  
-        
+
         <section id="history" class="tab-section" style="display: none;">
-            <h2>Reading History</h2>
-            <p>Past sensor readings will appear here.</p>
-        </section>
+    <div class="about-wrapper">
+        <div class="about-card">
+            <div class="history-header">
+                <div>
+                    <h2>Sensor Reading History</h2>
+                    <p>Recent TDS, pH, and Temperature logs recorded from your dashboard.</p>
+                </div>
+                <button id="clear-history" class="btn-clear">Clear History</button>
+            </div>
+
+            <div class="table-container">
+                <table class="wq-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>TDS (ppm)</th>
+                            <th>pH Level</th>
+                            <th>Temperature (°C)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #94a3b8;">
+                                No readings recorded yet. Waiting for sensor data...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
 
         <section id="water-quality" class="tab-section" style="display: none;">
            <div class="about-wrapper">
@@ -260,8 +290,8 @@
     </main>
 </div>
 
-<!-- Link to your external JavaScript file -->
-<script src="./index_files/script.js"></script>
+
+<script src="script.js"></script>
 
 
 </body></html>
