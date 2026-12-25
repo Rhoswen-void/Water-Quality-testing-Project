@@ -80,3 +80,97 @@ if (button && display) {
 // Start background polling for ESP32 sensor
 setInterval(fetchSensorData, 2000);
 fetchSensorData();
+
+//Sidebar navigation tab switcher
+const navLinks = document.querySelectorAll('.sidebar nav .nav-link');
+const sections = document.querySelectorAll('.tab-section');
+
+navLinks.forEach(link=>{
+    link.addEventListener('click',(e) =>{
+        e.preventDefault();
+
+        //Update active highlight on the sidebar
+        navLinks.forEach(item =>item.classList.remove('active'));
+        link.classList.add('active');
+
+        //Show the matching section and hide the rest
+        const targetId = link.getAttribute('href').substring(1);
+        sections.forEach(section =>{
+            section.style.display = section.id ===targetId ? 'block' : 'none';
+        });
+
+    });
+});
+
+// 4. Sensor Reading History Logger
+const historyBody = document.getElementById('history-body');
+const clearHistoryBtn = document.getElementById('clear-history');
+let readingHistory = JSON.parse(localStorage.getItem('aquasense_history')) || [];
+
+function renderHistory() {
+    if (!historyBody) return;
+    if (readingHistory.length === 0) {
+        historyBody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center; color: #94a3b8;">
+                    No readings recorded yet. Waiting for sensor data...
+                </td>
+            </tr>`;
+        return;
+    }
+
+    historyBody.innerHTML = readingHistory.map(entry => {
+        const pillClass = entry.status.includes('Safe') ? 'pill-safe'
+                        : entry.status.includes('Unsafe') ? 'pill-danger'
+                        : 'pill-warn';
+        return `
+            <tr>
+                <td>${entry.time}</td>
+                <td>${entry.tds}</td>
+                <td>${entry.ph}</td>
+                <td>${entry.temp}</td>
+                <td><span class="pill ${pillClass}">${entry.status}</span></td>
+            </tr>`;
+    }).join('');
+}
+
+function logCurrentReading() {
+    const tdsEl = document.getElementById('tds-value');
+    const phEl = document.getElementById('ph-value');
+    const tempEl = document.getElementById('temperature-value');
+    const statusEl = document.getElementById('water-status');
+
+    if (!tdsEl || !phEl || !tempEl) return;
+
+    const tds = tdsEl.textContent.trim();
+    const ph = phEl.textContent.trim();
+    const temp = tempEl.textContent.trim();
+
+    // Skip logging if all sensors are still "--"
+    if (tds === '--' && ph === '--' && temp === '--') return;
+
+    const latest = readingHistory[0];
+    // Avoid logging duplicate rows if nothing changed
+    if (latest && latest.tds === tds && latest.ph === ph && latest.temp === temp) return;
+
+    const rawStatus = statusEl ? statusEl.textContent.replace('WATER STATUS:', '').trim() : 'Recorded';
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    readingHistory.unshift({ time: now, tds, ph, temp, status: rawStatus });
+    if (readingHistory.length > 20) readingHistory.pop(); // Keep last 20 readings
+
+    localStorage.setItem('aquasense_history', JSON.stringify(readingHistory));
+    renderHistory();
+}
+
+if (clearHistoryBtn) {
+    clearHistoryBtn.addEventListener('click', () => {
+        readingHistory = [];
+        localStorage.removeItem('aquasense_history');
+        renderHistory();
+    });
+}
+
+// Check for updated readings every 2 seconds and render saved history on load
+renderHistory();
+setInterval(logCurrentReading, 2000);
